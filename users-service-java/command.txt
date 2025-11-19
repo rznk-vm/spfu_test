@@ -1,0 +1,31 @@
+PowerShell або CMD
+	java -version			# Перевірка версії Java
+	mvn -v					# Перевірка версії Maven та видимість Java.
+
+Термінал VSCode або PowerShell :
+	mvn clean package -DskipTests	# Очистити і перезібрати проект
+	mvn spring-boot:run				# Запуск проекту (серверу)
+	mvn clean install				# Команда для Maven завантажити всі нові бібліотеки описані в "pom.xml"
+	
+	chcp 65001						# Зміна кодування
+	psql -h localhost -p 5433 -U root -d users	# Підключення до нашої БД
+	psql -U postgres -d users --encoding=UTF8		# Підключення до нашої БД
+
+HTTP GET- для нашого проекту
+
+	http://localhost:8080/api/users 					# список користувачів у форматі DTO
+	http://localhost:8080/api/users?username=testuser 	# один користувач
+	http://localhost:8080/api/users?username=немає 		# 404 Not Found
+	http://localhost:8080/api/users?page=0&size=2		# Пагінація
+	
+	
+СТРУКТУРА
+	Controller 		-> приймає запит і викликає сервіс.
+	Service 		-> містить бізнес-логіку.
+	Repository 		-> працює з базою.
+	Entity/DTO 		-> описують дані.
+	
+	
+
+
+	

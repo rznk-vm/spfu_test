@@ -1,0 +1,63 @@
+﻿                       
+----=== Основні команди Docker ===----
+docker build -t ім'я_образу	        Зібрати образ із Dockerfile у поточній папці
+docker images	                        Показати всі локальні образи
+docker rmi ім'я_образу	                Видалити образ (якщо не використовується контейнером)
+docker run -d -p 8080:80 ім'я_образу	Запустити контейнер у фоновому режимі з пробросом портів
+docker ps	                        Показати всі запущені контейнери
+docker ps -a	                        Показати всі контейнери (включно з зупиненими)
+docker stop ім'я_контейнера	        Зупинити контейнер
+docker rm ім'я_контейнера	        Видалити контейнер
+docker exec -it ім'я_контейнера bash	Увійти в контейнер через термінал
+docker logs ім'я_контейнера	        Переглянути логи контейнера
+docker volume ls	                Показати всі томи (збереження даних)
+docker volume rm ім'я_тому	        Видалити том (⚠️ дані будуть втрачені)
+docker system prune	                Очистити все зайве: зупинені контейнери, неактивні образи, кеш
+docker builder prune	                Очистити кеш збірки (вкладка "Builds" у Docker Desktop)
+--------------------------------------
+згідно нашого "docker-compose.yml"  маємо наступні імена:
+ім’я образу             = image: users_db_uk
+Ім’я контейнера         = container_name: users_db
+Ім’я тому               = users-service_pgdata
+        volumes:
+                - pgdata:/var/lib/postgresql/data
+                Docker Compose автоматично створює том із ім’ям: <назва_папки>_<ім’я_тому>
+--------------------------------------
+
+----=== Docker Compose ===----
+docker compose up -d	        Запустити всі сервіси з docker-compose.yml у фоновому режимі
+docker compose up -d --build	Перезібрати образи з Dockerfile і запустити сервіси
+docker compose down	        Зупинити і видалити всі сервіси (контейнери, мережі)
+docker compose down -v          Зупинити і видалити контейнери, мережі та томи та ДАНІ
+docker compose ps	        Показати статус сервісів
+docker compose logs -f	        Переглядати логи всіх сервісів у реальному часі
+------------------------------
+
+----=== Логіка життєвого циклу ===----
+Dockerfile → створює образ → (users_db_uk:latest)
+docker-compose.yml → запускає контейнер → (users_db)
+                   → підключає том → (users-service_pgdata)
+--------------------------------------
+
+
+----------------------------------------------------------------------------
+            РОБОТА З БД
+docker exec -it users_db psql -U root -d users          Підключення до контейнера
+
+# Перевірка змінених даних
+SHOW max_connections;
+SHOW shared_buffers;
+
+# Перевірка локалі
+SHOW lc_collate;
+SHOW lc_ctype;
+        або
+docker exec -it users_db psql -U root -d users -c "SHOW lc_collate;"
+docker exec -it users_db psql -U root -d users -c "SHOW lc_ctype;"
+----------------------------------------------------------------------------
+            ПЕРЕНЕСЕННЯ 
+docker exec -t users_db pg_dump -U root -d users > backup.sql       # дамп БД
+        backup.sql                              # -> ПЕРЕНОСИМ  
+        c:\projects\spfu_test\users-service\    # -> ПЕРЕНОСИМ 
+        docker compose up -d                # На новому ПК піднімаэм контейнер з PostgreSQL
+docker exec -i users_db psql -U root -d users < backup.sql          # відновлення  БД

@@ -1,0 +1,24 @@
+services:
+  db:
+    build: .
+    image: users_db_uk
+    container_name: users_db
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: users
+      LANG: uk_UA.UTF-8
+      LC_ALL: uk_UA.UTF-8
+    ports:
+      - "5433:5432"   # щоб уникнути конфлікту з локальним Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    command: >
+      postgres
+      -c max_connections=200
+      -c shared_buffers=256MB
+
+volumes:
+  pgdata:
