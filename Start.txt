@@ -1,0 +1,50 @@
+---==== ВСТАНОВЛЕНО ====---
+	wsl --install 
+Інсталюється віртуальна Ubuntu
+Створення користувача Linux
+Create a default Unix user account: ootdmin
+root
+----===
+	Postman
+----===
+	Java 17
+	Maven 3.9
+----------------------------
+Додані розширення до VS Code:
+	- WSL (Remote - WS)
+	- Docker
+----===
+	- Extension Pack for Java (від Microsoft)
+	- Spring Boot Extension Pack (від VMware)
+	- Lombok Annotations Support for VS Code
+----------------------------
+Перевірка IP в Ubuntu:
+ip addr
+ip a
+----------------------------
+статус wsl.
+wsl --list --verbose --all
+  
+wsl --shutdown
+wsl
+wsl -d Ubuntu
+----------------------------
+Щоб дізнатися розмір файлів *.vhdx (образів Linux, Docker)
+Get-ChildItem "$env:LOCALAPPDATA" -Filter "*.vhdx" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Name, Length
+------
+C:\Users\RootAdmin\AppData\Local\Docker\wsl\disk\docker_data.vhdx                     docker_data.vhdx 1 517 289 472
+C:\Users\RootAdmin\AppData\Local\Docker\wsl\main\ext4.vhdx                            ext4.vhdx          100 663 296
+
+C:\Users\RootAdmin\AppData\Local\wsl\{712b1959-9645-41d7-97ba-09eb295cc36f}\ext4.vhdx ext4.vhdx        2 675 965 952
+----------------------------
+netstat -ano | findstr 8000 		Процеси які слухають порт 8000
+taskkill /PID <PID> /F				Завершення процесу.
+процеси "python.exe" або "uvicor"
+----------------------------
+Windows
+WSL 2 Ubuntu
+Linux
+Docker
+VS Code
+----------------------------
+----------------------------
